@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -8,82 +9,447 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Мой график">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Мой рабочий календарь</title>
+<title>Мой рабочий календарь 2027</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--card:#151f30;--muted:#9aa8bb;--line:#263449;--green:#35c786;--red:#ff7474;--text:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 12px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.year{font-size:27px;font-weight:800;margin-top:3px}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:5px}.stat small{color:var(--muted);font-size:12px}
-.monthbar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.monthbar h2{margin:0;font-size:22px}.nav{display:flex;gap:8px}.nav button{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px}
-.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays div{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{min-height:68px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:7px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;color:var(--text)}.day.empty{visibility:hidden}.day .num{font-size:14px;font-weight:650}.day .mark{font-size:10px;font-weight:700}.day.work{border-color:#23664b;background:#102b25}.day.work .mark{color:var(--green)}.day.off{border-color:#754040;background:#301d25}.day.off .mark{color:var(--red)}.day .tip{font-size:10px;color:#d9e2ee;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.panel{margin-top:15px}.panel h3{margin:0 0 5px;font-size:17px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.entry{display:flex;gap:9px;margin-top:13px}.entry input,.order-select{min-width:0;flex:1;background:#0c1524;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px}.order-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.order-box{background:#0c1524;border:1px solid var(--line);border-radius:12px;padding:10px}.order-box label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.order-select{width:100%;padding:10px 6px;font-size:13px}.entry button,.primary{border:0;border-radius:12px;padding:0 16px;background:var(--green);color:#062116;font-weight:800}.primary{width:100%;padding:14px;margin-top:10px}.toggle{width:100%;padding:13px;border-radius:12px;background:#30202a;border:1px solid #754040;color:#ffaaaa;font-weight:750;margin-top:12px}.toggle.back{background:#102b25;border-color:#23664b;color:#8be3b9}.monthtotal{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.monthtotal strong{font-size:20px}.foot{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 4px}.selected{outline:2px solid #d6e7ff;outline-offset:1px}
-@media(max-width:370px){body{padding-left:10px;padding-right:10px}.calendar,.weekdays{gap:4px}.day{min-height:61px}.day .tip{font-size:9px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 12px}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.year{font-size:27px;font-weight:800;margin-top:3px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:22px;margin-top:5px;overflow-wrap:anywhere}
+.stat small{color:var(--muted);font-size:12px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.monthbar h2{margin:0;font-size:22px}
+.nav{display:flex;gap:8px}
+.nav button{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekdays div{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}
+.day{min-height:68px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:7px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;color:var(--text);min-width:0}
+.day.empty{visibility:hidden}
+.day .num{font-size:14px;font-weight:650}
+.day .mark{font-size:10px;font-weight:700}
+.day.work{border-color:#23664b;background:#102b25}
+.day.work .mark{color:var(--green)}
+.day.off{border-color:#754040;background:#301d25}
+.day.off .mark{color:var(--red)}
+.day .tip{font-size:10px;color:#d9e2ee;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel{margin-top:15px}
+.panel h3{margin:0 0 5px;font-size:17px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45}
+.entry{display:flex;gap:9px;margin-top:13px}
+.entry input,.order-select{min-width:0;flex:1;background:#0c1524;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px}
+.order-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.order-box{background:#0c1524;border:1px solid var(--line);border-radius:12px;padding:10px}
+.order-box label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.order-select{width:100%;padding:10px 6px;font-size:13px}
+.entry button,.primary{border:0;border-radius:12px;padding:0 16px;background:var(--green);color:#062116;font-weight:800}
+.primary{width:100%;padding:14px;margin-top:10px}
+.toggle{width:100%;padding:13px;border-radius:12px;background:#30202a;border:1px solid #754040;color:#ffaaaa;font-weight:750;margin-top:12px}
+.toggle.back{background:#102b25;border-color:#23664b;color:#8be3b9}
+.monthtotal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.monthtotal .stat{padding:12px;background:#0c1524}
+.monthtotal strong{font-size:19px}
+.big-number{font-size:29px;font-weight:850;color:var(--green);margin:5px 0 14px;overflow-wrap:anywhere}
+.day-income{font-size:29px;font-weight:850;color:var(--green);margin:5px 0 12px}
+.foot{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 4px}
+.selected{outline:2px solid #d6e7ff;outline-offset:1px}
+@media(max-width:370px){
+body{padding-left:10px;padding-right:10px}
+.calendar,.weekdays{gap:4px}
+.day{min-height:61px}
+.day .tip{font-size:9px}
+}
 </style>
 </head>
 <body>
 <main>
- <div class="top"><div><div class="eyebrow">Твой график</div><div class="year">2027</div></div><div class="eyebrow">Личный календарь</div></div>
+ <div class="top">
+  <div><div class="eyebrow">Твой график</div><div class="year">2027</div></div>
+  <div class="eyebrow">Личный календарь</div>
+ </div>
+
  <section class="summary">
-  <div class="stat"><span>Рабочих дней</span><strong id="yearWork">365</strong><small>за год</small><small id="yearOrders">Элит: 0 · Стандарт: 0</small></div>
-  <div class="stat"><span>Чаевые за год</span><strong id="yearTips">0 ₽</strong><small>только рабочие дни</small></div>
+  <div class="stat">
+   <span>Заработок за год</span>
+   <strong id="yearIncome">0 ₽</strong>
+   <small id="yearOrders">Заказы: 0 ₽</small>
+  </div>
+  <div class="stat">
+   <span>Чаевые за год</span>
+   <strong id="yearTips">0 ₽</strong>
+   <small>За все рабочие дни</small>
+  </div>
+  <div class="stat">
+   <span>Рабочих дней</span>
+   <strong id="yearWork">365</strong>
+   <small id="yearTypes">Элит: 0 · Стандарт: 0</small>
+  </div>
+  <div class="stat">
+   <span>Заказы за год</span>
+   <strong id="yearCount">0</strong>
+   <small>Всего заказов</small>
+  </div>
  </section>
- <div class="monthbar"><h2 id="monthName">Январь</h2><div class="nav"><button id="prev" aria-label="Предыдущий месяц">‹</button><button id="next" aria-label="Следующий месяц">›</button></div></div>
- <div class="weekdays"><div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div></div>
+
+ <div class="monthbar">
+  <h2 id="monthName">Январь</h2>
+  <div class="nav">
+   <button id="prev" aria-label="Предыдущий месяц">‹</button>
+   <button id="next" aria-label="Следующий месяц">›</button>
+  </div>
+ </div>
+
+ <div class="weekdays">
+  <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
+ </div>
  <div class="calendar" id="calendar"></div>
+
  <section class="panel" id="dayPanel">
   <h3 id="selectedTitle">Выбери день</h3>
   <div class="hint" id="selectedHint">Нажми на любую дату в календаре.</div>
+
   <div id="workControls" hidden>
    <div class="order-list">
-    <div class="order-box"><label for="order1">Заказ №1</label><select class="order-select" id="order1"><option value="">Нет заказа</option><option value="Стандарт">Стандарт</option><option value="Элит">Элит</option></select></div>
-    <div class="order-box"><label for="order2">Заказ №2</label><select class="order-select" id="order2"><option value="">Нет заказа</option><option value="Стандарт">Стандарт</option><option value="Элит">Элит</option></select></div>
+    <div class="order-box">
+     <label for="order1">Заказ №1</label>
+     <select class="order-select" id="order1">
+      <option value="">Нет заказа</option>
+      <option value="Стандарт">Стандарт — 1 800 ₽</option>
+      <option value="Элит">Элит — 2 600 ₽</option>
+     </select>
+    </div>
+    <div class="order-box">
+     <label for="order2">Заказ №2</label>
+     <select class="order-select" id="order2">
+      <option value="">Нет заказа</option>
+      <option value="Стандарт">Стандарт — 1 800 ₽</option>
+      <option value="Элит">Элит — 2 600 ₽</option>
+     </select>
+    </div>
    </div>
-   <div class="hint" style="margin-top:8px">Укажи тип каждого заказа. Чаевые ниже — одна общая сумма за весь день.</div>
-   <div class="entry"><input id="tipInput" type="number" inputmode="decimal" min="0" step="1" placeholder="Общие чаевые за день, ₽"><button id="saveTip">Сохранить</button></div>
+
+   <div class="hint" style="margin-top:8px">
+    Можно указать два заказа. Чаевые — общая сумма за день.
+   </div>
+
+   <label style="display:block;color:var(--muted);font-size:13px;margin-top:16px" for="tipInput">
+    Чаевые за этот день, ₽
+   </label>
+   <input id="tipInput" type="number" inputmode="decimal" min="0" step="1"
+    placeholder="Например, 500"
+    style="width:100%;background:#0c1524;color:white;border:1px solid var(--line);border-radius:12px;padding:15px;font-size:17px;margin-top:7px">
+
+   <div class="hint" style="margin-top:15px">Чаевые за день</div>
+   <div class="big-number" id="dayTips">0 ₽</div>
+
+   <div class="hint">Оплата за заказы</div>
+   <div class="day-income" id="dayOrders">0 ₽</div>
+
+   <div class="hint">Общий заработок за день</div>
+   <div class="day-income" id="dayIncome">0 ₽</div>
+
+   <button class="primary" id="saveDay">Сохранить</button>
    <button class="toggle" id="toggleOff">Отметить выходным</button>
   </div>
-  <div id="offControls" hidden><button class="toggle back" id="toggleWork">Вернуть рабочий день</button></div>
+
+  <div id="offControls" hidden>
+   <button class="toggle back" id="toggleWork">Вернуть рабочий день</button>
+  </div>
  </section>
+
  <section class="panel">
   <h3>Итог за <span id="monthLabel">январь</span></h3>
-  <div class="monthtotal"><div><div class="hint">Рабочих дней</div><strong id="monthWork">31</strong><div class="hint" id="monthOrders">Элит: 0 · Стандарт: 0</div></div><div style="text-align:right"><div class="hint">Чаевые</div><strong id="monthTips">0 ₽</strong></div></div>
+  <div class="monthtotal">
+   <div class="stat">
+    <span>Общий заработок</span>
+    <strong id="monthIncome">0 ₽</strong>
+   </div>
+   <div class="stat">
+    <span>За заказы</span>
+    <strong id="monthOrdersMoney">0 ₽</strong>
+   </div>
+   <div class="stat">
+    <span>Чаевые</span>
+    <strong id="monthTips">0 ₽</strong>
+   </div>
+   <div class="stat">
+    <span>Рабочих дней</span>
+    <strong id="monthWork">31</strong>
+   </div>
+   <div class="stat">
+    <span>Элит</span>
+    <strong id="monthElite">0</strong>
+   </div>
+   <div class="stat">
+    <span>Стандарт</span>
+    <strong id="monthStandard">0</strong>
+   </div>
+  </div>
  </section>
+
  <div class="foot">Данные сохраняются на этом устройстве.</div>
 </main>
+
 <script>
-const YEAR=2027, months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const YEAR=2027;
+const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const STORAGE_KEY='work-calendar-2027';
+const RESET_KEY='work-calendar-2027-reset-v1';
+
 const key=(m,d)=>`${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-let data={}; try{data=JSON.parse(localStorage.getItem('work-calendar-2027')||'{}')}catch(e){data={}}
-let month=0, selected=null;
+
+let data={};
+
+try{
+ if(localStorage.getItem(RESET_KEY)!=='done'){
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.setItem(RESET_KEY,'done');
+ }
+ data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{};
+}catch(e){data={}}
+
+let month=0;
+let selected=null;
+
 const $=id=>document.getElementById(id);
-const money=n=>`${Math.round(n||0).toLocaleString('ru-RU')} ₽`;
-function save(){localStorage.setItem('work-calendar-2027',JSON.stringify(data));render()}
-function daysIn(m){return new Date(YEAR,m+1,0).getDate()}
-function get(m,d){return data[key(m,d)]||{off:false,tips:'',order1:'',order2:''}}
-function totals(m){let work=0,tips=0,elite=0,standard=0;for(let d=1;d<=daysIn(m);d++){let x=get(m,d);if(!x.off){work++;tips+=Number(x.tips)||0;[x.order1,x.order2].forEach(v=>{if(v==='Элит')elite++;if(v==='Стандарт')standard++})}}return {work,tips,elite,standard}}
-function render(){
- $('monthName').textContent=months[month];$('monthLabel').textContent=months[month].toLowerCase();
- const first=(new Date(YEAR,month,1).getDay()+6)%7, n=daysIn(month), cal=$('calendar');cal.innerHTML='';
- for(let i=0;i<first;i++){let e=document.createElement('div');e.className='day empty';cal.append(e)}
- for(let d=1;d<=n;d++){let x=get(month,d),el=document.createElement('button');el.className='day '+(x.off?'off':'work')+(selected===d?' selected':'');
- const orderTag=!x.off?[x.order1,x.order2].filter(Boolean).map(v=>v==='Элит'?'Э':'С').join('+'):'';el.innerHTML=`<span class="num">${d}</span><span class="mark">${x.off?'ВЫХОДНОЙ':'РАБОТА'}</span><span class="tip">${orderTag}${orderTag&&x.tips?' · ':''}${!x.off&&x.tips?Number(x.tips).toLocaleString('ru-RU')+' ₽':''}</span>`;
- el.addEventListener('click',()=>{selected=d;render()});cal.append(el)}
- const t=totals(month);$('monthWork').textContent=t.work;$('monthTips').textContent=money(t.tips);$('monthOrders').textContent=`Элит: ${t.elite} · Стандарт: ${t.standard}`;
- let yw=0,yt=0,ye=0,ys=0;for(let m=0;m<12;m++){let z=totals(m);yw+=z.work;yt+=z.tips;ye+=z.elite;ys+=z.standard}
- $('yearWork').textContent=yw;$('yearTips').textContent=money(yt);$('yearOrders').textContent=`Элит: ${ye} · Стандарт: ${ys}`;
- if(selected){let x=get(month,selected);$('selectedTitle').textContent=`${selected} ${months[month].toLowerCase()} ${YEAR}`;
- $('selectedHint').textContent=x.off?'Этот день отмечен как выходной.':'Рабочий день. Впиши чаевые, если они были.';
- $('workControls').hidden=x.off;$('offControls').hidden=!x.off;$('tipInput').value=x.tips||'';$('order1').value=x.order1||'';$('order2').value=x.order2||'';$('toggleOff').textContent='Отметить выходным'}
- else{$('selectedTitle').textContent='Выбери день';$('selectedHint').textContent='Нажми на любую дату в календаре.';$('workControls').hidden=true;$('offControls').hidden=true}
+const money=n=>`${Math.round(Number(n)||0).toLocaleString('ru-RU')} ₽`;
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ render();
 }
-$('prev').onclick=()=>{month=(month+11)%12;selected=null;render()};
-$('next').onclick=()=>{month=(month+1)%12;selected=null;render()};
-$('saveTip').onclick=()=>{if(!selected)return;let x=get(month,selected);x.tips=$('tipInput').value;x.order1=$('order1').value;x.order2=$('order2').value;data[key(month,selected)]=x;save()};
-$('order1').onchange=$('order2').onchange=()=>{if(!selected)return;let x=get(month,selected);x.order1=$('order1').value;x.order2=$('order2').value;data[key(month,selected)]=x;save()};
-$('tipInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveTip').click()});
-$('toggleOff').onclick=()=>{if(!selected)return;data[key(month,selected)]={off:true,tips:''};save()};
-$('toggleWork').onclick=()=>{if(!selected)return;data[key(month,selected)]={off:false,tips:''};save()};
+
+function daysIn(m){
+ return new Date(YEAR,m+1,0).getDate();
+}
+
+function get(m,d){
+ return data[key(m,d)]||{
+  off:false,
+  tips:'',
+  order1:'',
+  order2:''
+ };
+}
+
+function orderMoney(value){
+ if(value==='Элит')return 2600;
+ if(value==='Стандарт')return 1800;
+ return 0;
+}
+
+function dayOrders(x){
+ return orderMoney(x.order1)+orderMoney(x.order2);
+}
+
+function totals(m){
+ let work=0,off=0,tips=0,elite=0,standard=0,orders=0,income=0,count=0;
+
+ for(let d=1;d<=daysIn(m);d++){
+  let x=get(m,d);
+
+  if(x.off){
+   off++;
+   continue;
+  }
+
+  work++;
+  let tip=Number(x.tips)||0;
+  let orderTotal=dayOrders(x);
+
+  tips+=tip;
+  orders+=orderTotal;
+  income+=tip+orderTotal;
+
+  [x.order1,x.order2].forEach(v=>{
+   if(v==='Элит')elite++;
+   if(v==='Стандарт')standard++;
+   if(v)count++;
+  });
+ }
+
+ return {work,off,tips,elite,standard,orders,income,count};
+}
+
+function allTotals(){
+ let a={work:0,tips:0,elite:0,standard:0,orders:0,income:0,count:0};
+
+ for(let m=0;m<12;m++){
+  let t=totals(m);
+  Object.keys(a).forEach(k=>a[k]+=t[k]);
+ }
+
+ return a;
+}
+
+function render(){
+ $('monthName').textContent=months[month];
+ $('monthLabel').textContent=months[month].toLowerCase();
+
+ const first=(new Date(YEAR,month,1).getDay()+6)%7;
+ const n=daysIn(month);
+ const cal=$('calendar');
+
+ cal.innerHTML='';
+
+ for(let i=0;i<first;i++){
+  let e=document.createElement('div');
+  e.className='day empty';
+  cal.append(e);
+ }
+
+ for(let d=1;d<=n;d++){
+  let x=get(month,d);
+  let el=document.createElement('button');
+
+  el.className='day '+(x.off?'off':'work')+(selected===d?' selected':'');
+  let orderTag=!x.off?[x.order1,x.order2].filter(Boolean).map(v=>v==='Элит'?'Э':'С').join('+'):'';
+  let tip=Number(x.tips)||0;
+
+  el.innerHTML=`
+   <span class="num">${d}</span>
+   <span class="mark">${x.off?'ВЫХОДНОЙ':'РАБОТА'}</span>
+   <span class="tip">${orderTag}${orderTag&&tip?' · ':''}${!x.off&&tip?money(tip):''}</span>
+  `;
+
+  el.addEventListener('click',()=>{
+   selected=d;
+   render();
+  });
+
+  cal.append(el);
+ }
+
+ const t=totals(month);
+
+ $('monthWork').textContent=t.work;
+ $('monthTips').textContent=money(t.tips);
+ $('monthIncome').textContent=money(t.income);
+ $('monthOrdersMoney').textContent=money(t.orders);
+ $('monthElite').textContent=t.elite;
+ $('monthStandard').textContent=t.standard;
+
+ const y=allTotals();
+
+ $('yearIncome').textContent=money(y.income);
+ $('yearOrders').textContent='Заказы: '+money(y.orders);
+ $('yearTips').textContent=money(y.tips);
+ $('yearWork').textContent=y.work;
+ $('yearTypes').textContent=`Элит: ${y.elite} · Стандарт: ${y.standard}`;
+ $('yearCount').textContent=y.count;
+
+ if(selected){
+  let x=get(month,selected);
+  let orderTotal=dayOrders(x);
+  let tip=Number(x.tips)||0;
+
+  $('selectedTitle').textContent=`${selected} ${months[month].toLowerCase()} ${YEAR}`;
+
+  $('selectedHint').textContent=x.off
+   ?'Этот день отмечен как выходной.'
+   :'Рабочий день. Заполни заказы и чаевые.';
+
+  $('workControls').hidden=x.off;
+  $('offControls').hidden=!x.off;
+
+  $('tipInput').value=x.tips||'';
+  $('order1').value=x.order1||'';
+  $('order2').value=x.order2||'';
+
+  $('dayTips').textContent=money(tip);
+  $('dayOrders').textContent=money(orderTotal);
+  $('dayIncome').textContent=money(tip+orderTotal);
+
+  $('toggleOff').textContent='Отметить выходным';
+ }else{
+  $('selectedTitle').textContent='Выбери день';
+  $('selectedHint').textContent='Нажми на любую дату в календаре.';
+  $('workControls').hidden=true;
+  $('offControls').hidden=true;
+ }
+}
+
+$('prev').onclick=()=>{
+ month=(month+11)%12;
+ selected=null;
+ render();
+};
+
+$('next').onclick=()=>{
+ month=(month+1)%12;
+ selected=null;
+ render();
+};
+
+$('saveDay').onclick=()=>{
+ if(!selected)return;
+
+ let x=get(month,selected);
+
+ if(x.off)return;
+
+ x.tips=$('tipInput').value;
+ x.order1=$('order1').value;
+ x.order2=$('order2').value;
+
+ data[key(month,selected)]=x;
+ save();
+};
+
+$('order1').onchange=$('order2').onchange=()=>{
+ if(!selected)return;
+
+ let x=get(month,selected);
+ if(x.off)return;
+
+ x.order1=$('order1').value;
+ x.order2=$('order2').value;
+
+ data[key(month,selected)]=x;
+ save();
+};
+
+$('tipInput').addEventListener('input',()=>{
+ if(!selected)return;
+
+ let x=get(month,selected);
+ if(x.off)return;
+
+ $('dayTips').textContent=money($('tipInput').value);
+ $('dayOrders').textContent=money(dayOrders(x));
+ $('dayIncome').textContent=money((Number($('tipInput').value)||0)+dayOrders(x));
+});
+
+$('tipInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')$('saveDay').click();
+});
+
+$('toggleOff').onclick=()=>{
+ if(!selected)return;
+
+ let x=get(month,selected);
+ data[key(month,selected)]={...x,off:true};
+ save();
+};
+
+$('toggleWork').onclick=()=>{
+ if(!selected)return;
+
+ let x=get(month,selected);
+ data[key(month,selected)]={...x,off:false};
+ save();
+};
+
 render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 </script>
-</body></html>
+</body>
+</html>
